@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
+@custom-variant dark ([data-theme="dark"] &);
+
+@theme {
+  --font-sans: var(--font-dm-sans), 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-dm-serif), 'DM Serif Display', Georgia, serif;
+}
+
+/* ── Accent color system ── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --accent: #7C3AED;
+  --accent-light: #A855F7;
+  --accent-rgb: 124, 58, 237;
 }
+[data-accent="rose"]    { --accent: #E11D48; --accent-light: #FB7185; --accent-rgb: 225, 29, 72; }
+[data-accent="blue"]    { --accent: #2563EB; --accent-light: #60A5FA; --accent-rgb: 37, 99, 235; }
+[data-accent="emerald"] { --accent: #059669; --accent-light: #34D399; --accent-rgb: 5, 150, 105; }
+[data-accent="orange"]  { --accent: #EA580C; --accent-light: #FB923C; --accent-rgb: 234, 88, 12; }
+[data-accent="red"]     { --accent: #DC2626; --accent-light: #F87171; --accent-rgb: 220, 38, 38; }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Utility classes for accent */
+.accent-bg       { background-color: var(--accent); }
+.accent-text     { color: var(--accent); }
+.accent-border   { border-color: var(--accent); }
+.accent-bg-10    { background-color: rgba(var(--accent-rgb), 0.10); }
+.accent-bg-20    { background-color: rgba(var(--accent-rgb), 0.20); }
+.accent-ring     { ring-color: var(--accent); }
+.accent-gradient { background: linear-gradient(135deg, var(--accent), var(--accent-light)); }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  html, body {
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F7F7F5;
+    color: #1A1A1A;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  [data-theme="dark"] body {
+    background-color: #111111;
+    color: #F0EFEB;
+  }
+
+  input, textarea, select, button {
+    font-family: inherit;
+  }
 }
