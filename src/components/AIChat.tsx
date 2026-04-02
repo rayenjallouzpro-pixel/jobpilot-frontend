@@ -9,10 +9,10 @@ interface Message {
 }
 
 const SUGGESTIONS = [
-  'Trouve des offres marketing à Paris',
-  'Améliore ma lettre de motivation',
-  'Analyse mon score ATS',
-  'Quels sont mes points forts ?',
+  'Améliore ma lettre pour cette offre',
+  'Quels mots-clés ajouter à mon CV ?',
+  'Résume cette offre',
+  'Comment me préparer à un entretien ?',
 ]
 
 export default function AIChat({ userName }: { userName?: string }) {
@@ -95,7 +95,7 @@ export default function AIChat({ userName }: { userName?: string }) {
       >
         {/* Header */}
         <div className="flex items-center gap-2.5 px-4 py-3 border-b border-[#E8E8F0] dark:border-[#1E1E2E] shrink-0">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#A855F7] flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#4338CA] to-[#6366F1] flex items-center justify-center shrink-0">
             <Sparkles size={14} className="text-white" />
           </div>
           <div className="flex-1 min-w-0">
@@ -123,14 +123,14 @@ export default function AIChat({ userName }: { userName?: string }) {
               className={['flex', msg.role === 'user' ? 'justify-end' : 'justify-start'].join(' ')}
             >
               {msg.role === 'assistant' && (
-                <div className="w-6 h-6 rounded-full bg-[#7C3AED]/10 dark:bg-[#7C3AED]/20 flex items-center justify-center shrink-0 mt-auto mr-2">
-                  <Bot size={12} className="text-[#7C3AED] dark:text-[#A78BFA]" />
+                <div className="w-6 h-6 rounded-full bg-[#4338CA]/10 dark:bg-[#4338CA]/20 flex items-center justify-center shrink-0 mt-auto mr-2">
+                  <Bot size={12} className="text-[#4338CA] dark:text-[#818CF8]" />
                 </div>
               )}
               <div className={[
                 'max-w-[80%] px-3.5 py-2.5 rounded-2xl text-[12.5px] leading-relaxed',
                 msg.role === 'user'
-                  ? 'bg-[#7C3AED] text-white rounded-br-sm'
+                  ? 'bg-[#4338CA] text-white rounded-br-sm'
                   : 'bg-[#F8F8F6] dark:bg-[#1E1E2E] text-[#1A1A1A] dark:text-[#E2E8F0] rounded-bl-sm',
               ].join(' ')}>
                 {msg.content}
@@ -141,8 +141,8 @@ export default function AIChat({ userName }: { userName?: string }) {
           {/* Loading dots */}
           {loading && (
             <div className="flex justify-start">
-              <div className="w-6 h-6 rounded-full bg-[#7C3AED]/10 flex items-center justify-center shrink-0 mt-auto mr-2">
-                <Bot size={12} className="text-[#7C3AED]" />
+              <div className="w-6 h-6 rounded-full bg-[#4338CA]/10 flex items-center justify-center shrink-0 mt-auto mr-2">
+                <Bot size={12} className="text-[#4338CA]" />
               </div>
               <div className="bg-[#F8F8F6] dark:bg-[#1E1E2E] px-4 py-3 rounded-2xl rounded-bl-sm">
                 <div className="flex gap-1 items-center h-4">
@@ -168,7 +168,7 @@ export default function AIChat({ userName }: { userName?: string }) {
                 <button
                   key={i}
                   onClick={() => sendMessage(s)}
-                  className="w-full text-left px-3 py-2 rounded-xl text-[11.5px] text-[#475569] dark:text-[#64748B] bg-[#F8F8F6] dark:bg-[#1E1E2E] hover:bg-[#EEF2FF] dark:hover:bg-[#1E1A30] hover:text-[#7C3AED] dark:hover:text-[#A78BFA] border border-[#E8E8F0] dark:border-[#2A2A3A] transition-all duration-150"
+                  className="w-full text-left px-3 py-2 rounded-xl text-[11.5px] text-[#475569] dark:text-[#64748B] bg-[#F8F8F6] dark:bg-[#1E1E2E] hover:bg-[#EEF2FF] dark:hover:bg-[#1E1A30] hover:text-[#4338CA] dark:hover:text-[#818CF8] border border-[#E8E8F0] dark:border-[#2A2A3A] transition-all duration-150"
                 >
                   {s}
                 </button>
@@ -181,7 +181,7 @@ export default function AIChat({ userName }: { userName?: string }) {
 
         {/* Input */}
         <div className="px-3 pb-3 pt-2 border-t border-[#E8E8F0] dark:border-[#1E1E2E] shrink-0">
-          <div className="flex items-end gap-2 bg-[#F8F8F6] dark:bg-[#1E1E2E] rounded-xl border border-[#E8E8F0] dark:border-[#2A2A3A] px-3 py-2 focus-within:border-[#7C3AED]/50 focus-within:ring-2 focus-within:ring-[#7C3AED]/10 transition-all">
+          <div className="flex items-end gap-2 bg-[#F8F8F6] dark:bg-[#1E1E2E] rounded-xl border border-[#E8E8F0] dark:border-[#2A2A3A] px-3 py-2 focus-within:border-[#4338CA]/50 focus-within:ring-2 focus-within:ring-[#4338CA]/10 transition-all">
             <textarea
               ref={inputRef}
               value={input}
@@ -195,7 +195,7 @@ export default function AIChat({ userName }: { userName?: string }) {
             <button
               onClick={() => sendMessage(input)}
               disabled={!input.trim() || loading}
-              className="shrink-0 w-7 h-7 rounded-lg bg-[#7C3AED] flex items-center justify-center text-white hover:bg-[#6D28D9] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+              className="shrink-0 w-7 h-7 rounded-lg bg-[#4338CA] flex items-center justify-center text-white hover:bg-[#3730A3] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
             >
               <Send size={12} />
             </button>
@@ -214,7 +214,7 @@ export default function AIChat({ userName }: { userName?: string }) {
           'flex items-center justify-center',
           open
             ? 'bg-[#1A1A1A] dark:bg-[#F0EFEB] rotate-180 shadow-black/20'
-            : 'bg-gradient-to-br from-[#7C3AED] to-[#A855F7] hover:scale-110 shadow-[#7C3AED]/40',
+            : 'bg-gradient-to-br from-[#4338CA] to-[#6366F1] hover:scale-110 shadow-[#4338CA]/40',
         ].join(' ')}
         title="Assistant IA"
       >

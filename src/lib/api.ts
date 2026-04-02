@@ -1,7 +1,8 @@
 import axios from 'axios'
+import { getPublicApiUrl } from '@/lib/publicApiUrl'
 
 const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8001',
+  baseURL: getPublicApiUrl(),
   headers: {
     'Content-Type': 'application/json',
   },
@@ -40,7 +41,8 @@ api.interceptors.response.use(
       }
       localStorage.removeItem('access_token')
       localStorage.removeItem('refresh_token')
-      window.location.href = '/login'
+      // TODO: re-enable redirect
+      // window.location.href = '/login'
     }
     return Promise.reject(error)
   }

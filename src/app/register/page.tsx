@@ -3,6 +3,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import api from '@/lib/api'
+import { getPublicApiUrl } from '@/lib/publicApiUrl'
 
 export default function Register() {
   const router = useRouter()
@@ -13,7 +14,7 @@ export default function Register() {
   const [loading, setLoading] = useState(false)
 
   const handleOAuth = (provider: 'google' | 'apple') => {
-    window.location.href = `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8001'}/users/oauth/${provider}`
+    window.location.href = `${getPublicApiUrl()}/users/oauth/${provider}`
   }
 
   const handleSubmit = async (e: React.FormEvent) => {

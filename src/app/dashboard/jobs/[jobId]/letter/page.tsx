@@ -15,6 +15,7 @@ interface LetterData {
   job_title?: string
   company?: string
   generated_at?: string
+  ats_score?: number
 }
 
 export default function LetterPage() {
@@ -39,12 +40,16 @@ export default function LetterPage() {
   const fetchLetter = async () => {
     setLoading(true)
     try {
-      const res = await api.get(`/jobs/${jobId}/letter`)
-      setLetter(res.data)
-      setContent(res.data.content)
-    } catch (err: any) {
-      if (err.response?.status === 404) {
-        // Letter not generated yet — generate it
+      const [letterRes, appsRes] = await Promise.all([
+        api.get(`/jobs/${jobId}/letter`),
+        api.get('/applications/').catch(() => ({ data: [] })),
+      ])
+      const atsScore = (appsRes.data as { job_offer_id: string; ats_score?: number }[])
+        .find(a => a.job_offer_id === jobId)?.ats_score
+      setLetter({ ...letterRes.data, ats_score: atsScore })
+      setContent(letterRes.data.content)
+    } catch (err: unknown) {
+      if ((err as { response?: { status?: number } })?.response?.status === 404) {
         await generateLetter()
       } else {
         setError('Impossible de charger la lettre.')
@@ -142,6 +147,19 @@ export default function LetterPage() {
                   {letter.job_title}
                   {letter.company && <span className="text-[#888] font-normal"> — {letter.company}</span>}
                 </p>
+              </div>
+            )}
+            {letter?.ats_score != null && (
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11.5px] font-semibold border"
+                style={
+                  letter.ats_score >= 75
+                    ? { background: '#DCFCE7', color: '#15803D', borderColor: '#BBF7D0' }
+                    : letter.ats_score >= 50
+                    ? { background: '#FEF9C3', color: '#854D0E', borderColor: '#FDE68A' }
+                    : { background: '#FEE2E2', color: '#B91C1C', borderColor: '#FECACA' }
+                }
+              >
+                ATS {letter.ats_score}%
               </div>
             )}
           </div>
